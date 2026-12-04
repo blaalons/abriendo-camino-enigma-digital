@@ -541,7 +541,7 @@
           clearTimeout(timeout);
           cleanup();
           if (response && response.error) reject(new Error(response.error));
-          else resolve(response);
+          else resolve(response.data || response);
         };
 
         script.onerror = function() {
