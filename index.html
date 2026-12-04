@@ -1,1 +1,771 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ENIGMA DIGITAL</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+      color: #fff;
+      background-color: #020817;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    /* FONDO */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(rgba(2, 10, 28, 0.15), rgba(2, 8, 23, 0.50)),
+        url("https://drive.google.com/thumbnail?id=1xkdYE9FSwRMKNZdiB1CAnvw2KGIoNmgu&sz=w1600");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 0 14px 12px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* CABECERA */
+    .brand {
+      text-align: center;
+      padding-top: 43vw;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 520px) {
+      .brand {
+        padding-top: 190px;
+      }
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(23px, 7vw, 34px);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 0 12px #00aaff, 0 0 28px #006eff;
+    }
+
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .subtitle-row::before,
+    .subtitle-row::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 38px;
+      background: linear-gradient(90deg, transparent, #00d9ff);
+    }
+
+    .subtitle-row::after {
+      background: linear-gradient(90deg, #00d9ff, transparent);
+    }
+
+    .brand-subtitle {
+      color: #00e1ff;
+      font-size: clamp(11px, 3.2vw, 14px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 0;
+      text-shadow: 0 0 8px rgba(0, 225, 255, 0.6);
+    }
+
+    /* PANTALLAS */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: appear 0.3s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* TARJETAS */
+    .card {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 0;
+      border: 1.5px solid rgba(0, 200, 255, 0.85);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(6, 28, 68, 0.80), rgba(3, 16, 44, 0.88));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 0 14px rgba(0, 174, 255, 0.35),
+        inset 0 0 14px rgba(0, 140, 255, 0.18);
+    }
+
+    .intro-card {
+      text-align: center;
+      padding: 12px 14px;
+    }
+
+    h2 {
+      font-size: clamp(20px, 5.8vw, 26px);
+      text-align: center;
+      margin: 0 0 6px;
+      font-weight: 800;
+      text-shadow: 0 0 10px rgba(0, 180, 255, 0.45);
+    }
+
+    .intro-card p {
+      margin: 0;
+      line-height: 1.35;
+      font-size: clamp(13px, 3.6vw, 15px);
+      color: #e2f1ff;
+    }
+
+    /* CAMPOS */
+    .input-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+    }
+
+    .field-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: #e6f6ff;
+      filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.7));
+    }
+
+    .field-content {
+      flex: 1;
+    }
+
+    .field-content label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      height: 40px;
+      padding: 8px 12px;
+      border: 1.5px solid #1dbbff;
+      border-radius: 10px;
+      background: rgba(4, 22, 54, 0.88);
+      color: white;
+      font-size: 16px !important;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #8bb4dc;
+    }
+
+    input:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 225, 255, 0.5);
+    }
+
+    /* BOTONES */
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 20px;
+      border: 2px solid rgba(130, 230, 255, 0.75);
+      border-radius: 999px;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(95deg, #00c6ff 0%, #1d6bff 50%, #b829ff 100%);
+      box-shadow: 0 0 18px rgba(0, 190, 255, 0.6), 0 0 24px rgba(184, 41, 255, 0.35);
+      cursor: pointer;
+      margin: 0;
+      position: relative;
+      z-index: 10;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* MENSAJES */
+    .validation-message {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #ffb8c5;
+      background: rgba(255, 60, 100, 0.18);
+      border: 1px solid rgba(255, 100, 130, 0.65);
+    }
+
+    .validation-message.show {
+      display: block;
+    }
+
+    .validation-message.success {
+      color: #aaffd0;
+      background: rgba(30, 220, 130, 0.15);
+      border-color: rgba(60, 255, 160, 0.65);
+    }
+
+    /* PIE */
+    .footer {
+      text-align: center;
+      color: #38d6ff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 214, 255, 0.5);
+      padding: 8px 0;
+      flex-shrink: 0;
+    }
+
+    /* JUEGO */
+    .question-number {
+      text-align: center;
+      color: #00d9ff;
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      height: 7px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00cfff, #923cff);
+      transition: width 0.4s ease;
+    }
+
+    .question-heading {
+      color: #00e1ff;
+      font-size: clamp(20px, 5.5vw, 25px);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+      text-shadow: 0 0 12px rgba(0, 200, 255, 0.6);
+    }
+
+    .question-text {
+      font-size: 17px;
+      line-height: 1.5;
+      text-align: center;
+      margin: 8px 0 20px;
+    }
+
+    .finish-icon {
+      text-align: center;
+      font-size: 54px;
+      margin: 6px 0;
+      text-shadow: 0 0 20px #00cfff;
+    }
+
+    /* PANTALLA DE PISTA */
+    .hint-icon {
+      text-align: center;
+      font-size: 52px;
+      margin: 8px 0;
+      text-shadow: 0 0 20px #00cfff;
+    }
+
+    .hint-label {
+      color: #00e1ff;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .hint-text {
+      font-size: 18px;
+      line-height: 1.7;
+      text-align: center;
+      color: #00e1ff;
+      font-weight: 700;
+      margin: 22px 0 26px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <div class="container">
+
+      <header class="brand">
+        <h1>ENIGMA DIGITAL</h1>
+        <div class="subtitle-row">
+          <p class="brand-subtitle">DESBLOQUEA EL MISTERIO</p>
+        </div>
+      </header>
+
+      <!-- PANTALLA DE INICIO -->
+      <section id="start" class="screen active">
+
+        <div class="card intro-card">
+          <h2>¿Estás preparado?</h2>
+          <p>
+            Cada pista te acerca a la solución. Piensa, observa y supera los desafíos para desbloquear tu próxima misión.
+          </p>
+
+          <p style="margin-top:12px; color:#00e1ff; font-weight:800;">
+            ¡IMPORTANTE! Para seguir la dinámica del juego, deja cada juego como lo encontraste una vez resuelto.
+          </p>
+        </div>
+
+        <div class="card input-card">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+          </svg>
+          <div class="field-content">
+            <label for="name">¿Cómo te llamas?</label>
+            <input id="name" type="text" placeholder="Escribe tu nombre" autocomplete="name">
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM7 12h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2z"/>
+          </svg>
+          <div class="field-content">
+            <label for="age">¿Cuántos años tienes?</label>
+            <input id="age" type="number" placeholder="Tu edad" min="5" max="90" inputmode="numeric">
+          </div>
+        </div>
+
+        <div id="startValidation" class="validation-message"></div>
+
+        <button id="startButton" type="button" onclick="start()">
+          <span>COMENZAR MISIÓN</span>
+          <span>→</span>
+        </button>
+      </section>
+
+      <!-- PANTALLA DE PREGUNTAS -->
+      <section id="game" class="screen">
+        <div class="card">
+          <div class="question-number" id="questionNumber">MISIÓN 1 DE 2</div>
+
+          <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <h2 class="question-heading" id="questionHeading"></h2>
+
+          <p class="question-text" id="questionText"></p>
+
+          <input id="answerInput" type="text" placeholder="Escribe tu respuesta">
+
+          <div id="gameValidation" class="validation-message" style="margin-top:10px;"></div>
+
+          <button id="checkButton" type="button" onclick="checkAnswer()" style="margin-top:14px;">
+            <span>VERIFICAR RESPUESTA</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE PISTA -->
+      <section id="hint" class="screen">
+        <div class="card intro-card">
+
+          <div class="hint-icon">🔐</div>
+
+          <div class="hint-label">PISTA DESBLOQUEADA</div>
+
+          <h2>¡Buen trabajo!</h2>
+
+          <p>
+            Has superado este desafío.
+            <br>
+            Ahora tienes una nueva pista para continuar tu aventura.
+          </p>
+
+          <p class="hint-text" id="hintText">
+            Antes de irte...
+            <br>
+            ¡No olvides dejarlo todo como lo encontraste!
+          </p>
+
+          <button type="button" onclick="continueMission()"  style="margin-top: 12px;">
+            CONTINUAR MISIÓN →
+          </button>
+
+        </div>
+      </section>
+
+      <!-- PANTALLA FINAL -->
+      <section id="finish" class="screen">
+        <div class="card intro-card">
+          <div class="finish-icon">🏆</div>
+          <h2>¡Misión completada!</h2>
+          <p id="finishMessage">Enhorabuena, has resuelto todos los enigmas.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        ABRIENDO CAMINO · 50 ANIVERSARIO
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+
+    // Comunicación con Google Apps Script desde GitHub Pages mediante JSONP.
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwO_mpGptk-7Tp0X0MoUziBr6kTznx6tYl4wuZShlN-JynBhYsrPe9g6r2_9nnwk5jf/exec';
+    let apiRequestNumber = 0;
+
+    function apiCall(action, data) {
+      return new Promise(function(resolve, reject) {
+        const callbackName = 'enigmaCallback' + (++apiRequestNumber);
+        const script = document.createElement('script');
+        const params = new URLSearchParams(data || {});
+        params.set('action', action);
+        params.set('callback', callbackName);
+        params.set('_', Date.now().toString());
+
+        let finished = false;
+
+        function cleanup() {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[callbackName]; }
+          catch (e) { window[callbackName] = undefined; }
+        }
+
+        const timeout = setTimeout(function() {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          reject(new Error('La conexión está tardando demasiado. Comprueba tu conexión e inténtalo de nuevo.'));
+        }, 20000);
+
+        window[callbackName] = function(response) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeout);
+          cleanup();
+          if (response && response.error) reject(new Error(response.error));
+          else resolve(response);
+        };
+
+        script.onerror = function() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeout);
+          cleanup();
+          reject(new Error('No se ha podido conectar con el servidor. Inténtalo de nuevo.'));
+        };
+
+        script.src = API_URL + '?' + params.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    // PREGUNTAS
+
+    const questions = [
+      {
+        heading: 'BUSCA EL COLOR NARANJA',
+        text: 'Resuelve el acertijo y cuenta lo que hay en el interior.'
+      },
+      {
+        heading: 'BUSCA EL COLOR VERDE',
+        text: 'Introduce la palabra que completa la frase.'
+      },
+      {
+        heading: 'BUSCA EL COLOR BLANCO',
+        text: '¡A jugar!'
+      },
+      {
+        heading: 'BUSCA EL COLOR NARANJA',
+        text: 'Resuelve e introduce la palabra.'
+      },
+      {
+        heading: 'JUEGO GRUPAL',
+        text: 'Participa e introduce la palabra.'
+      },
+      {
+        heading: 'BUSCA EL COLOR AZUL',
+        text: 'Resuelve e introduce la palabra.'
+      },
+      {
+        heading: 'BUSCA EL COLOR GRIS',
+        text: 'Resuelve e introduce la palabra.'
+      }
+    ];
+
+
+    let participantId = null;
+    let currentQuestion = 1;
+    let participantName = '';
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(function(screen) {
+        screen.classList.remove('active');
+      });
+
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function showMessage(elementId, message, success) {
+      const element = document.getElementById(elementId);
+
+      element.textContent = message;
+      element.classList.add('show');
+      element.classList.toggle('success', Boolean(success));
+    }
+
+    function hideMessage(elementId) {
+      const element = document.getElementById(elementId);
+
+      element.textContent = '';
+      element.classList.remove('show', 'success');
+    }
+
+    function start() {
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value;
+      const button = document.getElementById('startButton');
+
+      hideMessage('startValidation');
+
+      if (!name) {
+        showMessage('startValidation', 'Escribe tu nombre para comenzar.', false);
+        return;
+      }
+
+      if (!age || !Number.isInteger(Number(age)) || Number(age) < 5 || Number(age) > 90) {
+        showMessage('startValidation', 'Introduce una edad válida.', false);
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'PREPARANDO MISIÓN...';
+
+      apiCall('start', { name: name, age: age })
+        .then(function(result) {
+          participantId = result.id;
+          participantName = result.name;
+          currentQuestion = 1;
+
+          loadQuestion();
+
+          button.disabled = false;
+          button.innerHTML = '<span>COMENZAR MISIÓN</span><span>→</span>';
+
+          showScreen('game');
+        })
+        .catch(function(error) {
+          button.disabled = false;
+          button.innerHTML = '<span>COMENZAR MISIÓN</span><span>→</span>';
+
+          showMessage(
+            'startValidation',
+            error.message || 'No se ha podido iniciar la misión. Inténtalo de nuevo.',
+            false
+          );
+        });
+    }
+
+    function loadQuestion() {
+      const question = questions[currentQuestion - 1];
+
+      document.getElementById('questionNumber').textContent =
+        'MISIÓN ' + currentQuestion + ' DE ' + questions.length;
+
+      document.getElementById('questionHeading').textContent = question.heading;
+      document.getElementById('questionText').textContent = question.text;
+
+      document.getElementById('progressBar').style.width =
+        ((currentQuestion - 1) / questions.length * 100) + '%';
+
+      document.getElementById('answerInput').value = '';
+
+      hideMessage('gameValidation');
+
+      document.getElementById('checkButton').disabled = false;
+      document.getElementById('answerInput').focus();
+    }
+
+    function checkAnswer() {
+      const answer = document.getElementById('answerInput').value.trim();
+      const button = document.getElementById('checkButton');
+
+      hideMessage('gameValidation');
+
+      if (!answer) {
+        showMessage('gameValidation', 'Escribe una respuesta antes de continuar.', false);
+        return;
+      }
+
+      if (!participantId) {
+        showMessage('gameValidation', 'No se ha identificado al participante. Vuelve a comenzar.', false);
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'COMPROBANDO...';
+
+      apiCall('answer', {
+        id: participantId,
+        question: currentQuestion,
+        answer: answer
+      })
+        .then(function(result) {
+          button.disabled = false;
+          button.innerHTML = '<span>VERIFICAR RESPUESTA</span><span>→</span>';
+
+          if (!result.correct) {
+            showMessage('gameValidation', '¡Todavía no! Prueba otra vez.', false);
+            return;
+          }
+
+          if (result.finished) {
+            document.getElementById('progressBar').style.width = '100%';
+
+            document.getElementById('finishMessage').textContent =
+              '¡Enhorabuena, ' + participantName + '! Has superado todos los enigmas.';
+
+            showScreen('finish');
+            return;
+          }
+
+          currentQuestion++;
+
+          // Mostrar la pantalla de pista antes de la siguiente pregunta.
+          showScreen('hint');
+        })
+        .catch(function(error) {
+          button.disabled = false;
+          button.innerHTML = '<span>VERIFICAR RESPUESTA</span><span>→</span>';
+
+          showMessage(
+            'gameValidation',
+            error.message || 'Ha ocurrido un error. Inténtalo de nuevo.',
+            false
+          );
+        });
+    }
+
+    // Permitir enviar con la tecla INTRO.
+    document.getElementById('name').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        document.getElementById('age').focus();
+      }
+    });
+
+    document.getElementById('age').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        start();
+      }
+    });
+
+    document.getElementById('answerInput').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        checkAnswer();
+      }
+    });
+
+    function continueMission() {
+      loadQuestion();
+      showScreen('game');
+    }
+  </script>
+</body>
+</html>
