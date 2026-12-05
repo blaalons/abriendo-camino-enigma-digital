@@ -596,9 +596,10 @@
     let participantId = null;
     let currentQuestion = 1;
     let participantName = '';
-
-    // Posición dinámica del título (no altera el layout, solo usa transform)
-    let baseGap = null; // separación título-caja de la pantalla de inicio (referencia)
+    
+    // Posición dinámica del título (solo usa transform, no altera el layout)
+    let baseGap = null;      // separación título-caja de la pantalla de inicio (referencia)
+    const ACERCAR = 0;       // px extra para acercar el título a la caja (prueba 6, 10, 14...)
     
     function adjustBrand() {
       const brand = document.querySelector('.brand');
@@ -608,19 +609,34 @@
       const card = activeScreen.querySelector('.card');
       if (!card) return;
     
-      // offsetTop ignora transforms y animaciones, así que la medida es estable
       const gap = card.offsetTop - (brand.offsetTop + brand.offsetHeight);
     
-      // En la pantalla de inicio se mide la referencia y el título no se mueve
-      if (activeScreen.id === 'start' || baseGap === null) {
-        baseGap = gap;
+      if (activeScreen.id === 'start') {
+        // Solo se actualiza la referencia si la medida es "limpia":
+        // sin mensaje de error visible y sin teclado abierto
+        const msgVisible = document.getElementById('startValidation').classList.contains('show');
+        const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
+        if (baseGap === null || (!msgVisible && !typing)) baseGap = gap;
         brand.style.transform = 'translateY(0)';
         return;
       }
     
-      const offset = Math.max(0, gap - baseGap + 10);
+      if (baseGap === null) return;
+    
+      const offset = Math.max(0, gap - baseGap + ACERCAR);
       brand.style.transform = 'translateY(' + offset + 'px)';
-    }
+      }
+      
+      // Recalcular cuando cambie el tamaño de cualquier caja o pantalla
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(adjustBrand);
+        document.querySelectorAll('.screen, .card').forEach(function(el) { ro.observe(el); });
+      }
+      
+      window.addEventListener('load', adjustBrand);
+      window.addEventListener('resize', adjustBrand);
+      window.addEventListener('orientationchange', adjustBrand);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(adjustBrand);
 
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(function(screen) {
@@ -793,9 +809,7 @@
       loadQuestion();
       showScreen('game');
     }
-    window.addEventListener('load', adjustBrand);
-    window.addEventListener('resize', adjustBrand);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(adjustBrand);
+    
   </script>
 </body>
 </html>
