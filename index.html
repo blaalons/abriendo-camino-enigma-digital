@@ -73,21 +73,13 @@
       padding-top: 43vw;
       margin: 0;
       flex-shrink: 0;
-      transition: padding-top 0.3s ease;
-    }
-    
-    /* Pantallas de misiones, pistas y final */
-    body:has(.screen.active:not(#start)) .brand {
-      padding-top: 12vw;
+      transition: transform 0.3s ease;
+      will-change: transform;
     }
     
     @media (min-width: 520px) {
       .brand {
         padding-top: 190px;
-      }
-    
-      body:has(.screen.active:not(#start)) .brand {
-        padding-top: 55px;
       }
     }
 
@@ -605,14 +597,39 @@
     let currentQuestion = 1;
     let participantName = '';
 
+    // Posición dinámica del título (no altera el layout, solo usa transform)
+    let baseGap = null; // separación título-caja de la pantalla de inicio (referencia)
+    
+    function adjustBrand() {
+      const brand = document.querySelector('.brand');
+      const activeScreen = document.querySelector('.screen.active');
+      if (!brand || !activeScreen) return;
+    
+      const card = activeScreen.querySelector('.card');
+      if (!card) return;
+    
+      // offsetTop ignora transforms y animaciones, así que la medida es estable
+      const gap = card.offsetTop - (brand.offsetTop + brand.offsetHeight);
+    
+      // En la pantalla de inicio se mide la referencia y el título no se mueve
+      if (activeScreen.id === 'start' || baseGap === null) {
+        baseGap = gap;
+        brand.style.transform = 'translateY(0)';
+        return;
+      }
+    
+      const offset = Math.max(0, gap - baseGap);
+      brand.style.transform = 'translateY(' + offset + 'px)';
+    }
+
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(function(screen) {
         screen.classList.remove('active');
       });
-
+    
       document.getElementById(screenId).classList.add('active');
+      adjustBrand();
     }
-
     function showMessage(elementId, message, success) {
       const element = document.getElementById(elementId);
 
@@ -776,6 +793,9 @@
       loadQuestion();
       showScreen('game');
     }
+    window.addEventListener('load', adjustBrand);
+    window.addEventListener('resize', adjustBrand);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(adjustBrand);
   </script>
 </body>
 </html>
