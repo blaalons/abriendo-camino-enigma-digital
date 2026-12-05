@@ -73,11 +73,21 @@
       padding-top: 43vw;
       margin: 0;
       flex-shrink: 0;
+      transition: padding-top 0.3s ease;
     }
-
+    
+    /* Pantallas de misiones, pistas y final */
+    body:has(.screen.active:not(#start)) .brand {
+      padding-top: 12vw;
+    }
+    
     @media (min-width: 520px) {
       .brand {
         padding-top: 190px;
+      }
+    
+      body:has(.screen.active:not(#start)) .brand {
+        padding-top: 55px;
       }
     }
 
