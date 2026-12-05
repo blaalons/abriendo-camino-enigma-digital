@@ -592,6 +592,10 @@
         text: 'Participa e introduce la palabra.'
       },
       {
+        heading: 'BUSCA EL COLOR AMARILLO',
+        text: '¿Cuántas sillas encuentras?'
+      },
+      {
         heading: 'BUSCA EL COLOR AZUL',
         text: 'Resuelve e introduce la palabra.'
       },
@@ -775,8 +779,8 @@
               timeText = minutes + ' min ' + seconds + ' s';
             }
           
-            document.getElementById('finishTime').textContent =
-              '⏱ TIEMPO EMPLEADO: ' + timeText;
+            document.getElementById('finishTime').innerHTML =
+              '⏱ TIEMPO INVERTIDO<br>' + timeText;
           
             showScreen('finish');
             return;
