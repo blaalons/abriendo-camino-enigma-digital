@@ -493,8 +493,19 @@
       <section id="finish" class="screen">
         <div class="card intro-card">
           <div class="finish-icon">🏆</div>
+
           <h2>¡Misión completada!</h2>
+          
           <p id="finishMessage">Enhorabuena, has resuelto todos los enigmas.</p>
+          
+          <p id="finishTime" style="
+            margin-top: 18px;
+            color: #00e1ff;
+            font-size: 22px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(0, 225, 255, 0.6);
+          ">
+          </p>
         </div>
       </section>
 
@@ -594,6 +605,7 @@
     let participantId = null;
     let currentQuestion = 1;
     let participantName = '';
+    let startTime = null;
 
     // Distancia (px) entre el subtítulo y la caja en las pantallas que no son la de inicio
     const DISTANCIA = 12;
@@ -659,6 +671,8 @@
         return;
       }
 
+      startTime = Date.now();
+      
       button.disabled = true;
       button.textContent = 'PREPARANDO MISIÓN...';
 
@@ -742,10 +756,28 @@
 
           if (result.finished) {
             document.getElementById('progressBar').style.width = '100%';
-
+          
             document.getElementById('finishMessage').textContent =
               '¡Enhorabuena, ' + participantName + '! Has superado todos los enigmas.';
-
+          
+            // Calcular el tiempo empleado.
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+          
+            const hours = Math.floor(elapsed / 3600);
+            const minutes = Math.floor((elapsed % 3600) / 60);
+            const seconds = elapsed % 60;
+          
+            let timeText;
+          
+            if (hours > 0) {
+              timeText = hours + ' h ' + minutes + ' min ' + seconds + ' s';
+            } else {
+              timeText = minutes + ' min ' + seconds + ' s';
+            }
+          
+            document.getElementById('finishTime').textContent =
+              '⏱ TIEMPO EMPLEADO: ' + timeText;
+          
             showScreen('finish');
             return;
           }
