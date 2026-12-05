@@ -73,10 +73,8 @@
       padding-top: 43vw;
       margin: 0;
       flex-shrink: 0;
-      transition: transform 0.3s ease;
-      will-change: transform;
     }
-    
+
     @media (min-width: 520px) {
       .brand {
         padding-top: 190px;
@@ -596,56 +594,15 @@
     let participantId = null;
     let currentQuestion = 1;
     let participantName = '';
-    
-    // Posición dinámica del título (solo usa transform, no altera el layout)
-    let baseGap = null;      // separación título-caja de la pantalla de inicio (referencia)
-    const ACERCAR = 0;       // px extra para acercar el título a la caja (prueba 6, 10, 14...)
-    
-    function adjustBrand() {
-      const brand = document.querySelector('.brand');
-      const activeScreen = document.querySelector('.screen.active');
-      if (!brand || !activeScreen) return;
-    
-      const card = activeScreen.querySelector('.card');
-      if (!card) return;
-    
-      const gap = card.offsetTop - (brand.offsetTop + brand.offsetHeight);
-    
-      if (activeScreen.id === 'start') {
-        // Solo se actualiza la referencia si la medida es "limpia":
-        // sin mensaje de error visible y sin teclado abierto
-        const msgVisible = document.getElementById('startValidation').classList.contains('show');
-        const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
-        if (baseGap === null || (!msgVisible && !typing)) baseGap = gap;
-        brand.style.transform = 'translateY(0)';
-        return;
-      }
-    
-      if (baseGap === null) return;
-    
-      const offset = Math.max(0, gap - baseGap + ACERCAR);
-      brand.style.transform = 'translateY(' + offset + 'px)';
-      }
-      
-      // Recalcular cuando cambie el tamaño de cualquier caja o pantalla
-      if (window.ResizeObserver) {
-        const ro = new ResizeObserver(adjustBrand);
-        document.querySelectorAll('.screen, .card').forEach(function(el) { ro.observe(el); });
-      }
-      
-      window.addEventListener('load', adjustBrand);
-      window.addEventListener('resize', adjustBrand);
-      window.addEventListener('orientationchange', adjustBrand);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(adjustBrand);
 
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(function(screen) {
         screen.classList.remove('active');
       });
-    
+
       document.getElementById(screenId).classList.add('active');
-      adjustBrand();
     }
+
     function showMessage(elementId, message, success) {
       const element = document.getElementById(elementId);
 
@@ -809,7 +766,6 @@
       loadQuestion();
       showScreen('game');
     }
-    
   </script>
 </body>
 </html>
