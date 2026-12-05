@@ -595,12 +595,36 @@
     let currentQuestion = 1;
     let participantName = '';
 
+    // Distancia (px) entre el subtítulo y la caja en las pantallas que no son la de inicio
+    const DISTANCIA = 0;
+    
+    function adjustBrand() {
+      const brand = document.querySelector('.brand');
+      const activeScreen = document.querySelector('.screen.active');
+      if (!brand || !activeScreen) return;
+    
+      if (activeScreen.id === 'start') {
+        brand.style.transform = 'none';
+        return;
+      }
+    
+      const card = activeScreen.querySelector('.card');
+      if (!card) return;
+    
+      const gap = card.offsetTop - (brand.offsetTop + brand.offsetHeight);
+      brand.style.transform = 'translateY(' + Math.max(0, gap - DISTANCIA) + 'px)';
+    }
+    
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(function(screen) {
         screen.classList.remove('active');
       });
-
+    
       document.getElementById(screenId).classList.add('active');
+    
+      adjustBrand();
+      requestAnimationFrame(adjustBrand);
+      setTimeout(adjustBrand, 350);
     }
 
     function showMessage(elementId, message, success) {
@@ -765,6 +789,13 @@
     function continueMission() {
       loadQuestion();
       showScreen('game');
+    }
+
+    window.addEventListener('load', adjustBrand);
+    window.addEventListener('resize', adjustBrand);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(adjustBrand);
+      document.querySelectorAll('.screen, .card').forEach(function(el) { ro.observe(el); });
     }
   </script>
 </body>
